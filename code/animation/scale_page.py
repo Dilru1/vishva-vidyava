@@ -1,0 +1,261 @@
+"""Scale of the Universe: 9 rectangular panels (3:2), Earth -> observable Universe.
+Same dark style as the animation tiles. Only numbers + units on scale bars (language-neutral).
+Outputs: one A4-landscape PDF page + each panel as PDF and PNG."""
+import os
+import numpy as np, os
+import matplotlib
+matplotlib.use("Agg")
+import matplotlib.pyplot as plt
+from matplotlib.patches import Circle, Ellipse, FancyBboxPatch, Rectangle
+from matplotlib.transforms import Affine2D
+from matplotlib import font_manager
+from scipy.ndimage import gaussian_filter
+
+for f in font_manager.findSystemFonts():
+    if "Inter" in f:
+        font_manager.fontManager.addfont(f)
+plt.rcParams["font.family"] = "Inter"
+BG, EDGE, AX, TXT, BLUE = "#05060f", "#1d2336", "#5b647a", "#c9d2e3", "#7fc8ff"
+rng = np.random.default_rng(42)
+OUT = "output/scale"
+os.makedirs(OUT, exist_ok=True)
+os.makedirs(OUT + "/panels", exist_ok=True)
+MW = np.load("frames_b/milkyway.npy")
+WEB = np.load("frames_hd/web.npy", mmap_mode="r")[-1].copy()
+GAL = np.load("frames_b/galaxies.npy")
+
+
+def glow(ax, x, y, r, color, layers=((3.0, 0.07), (1.8, 0.2), (1.0, 1.0)), z=5):
+    for f, a in layers:
+        ax.add_patch(Circle((x, y), r * f, color=color, alpha=a, lw=0, zorder=z))
+
+
+def prev_box(ax, w, h, cx=0, cy=0, W=1):
+    """outline of the previous panel's field of view (min size so it stays visible)"""
+    mw = 0.035 * W
+    if w < mw:
+        h, w = h * mw / w, mw
+        ax.add_patch(Rectangle((cx - w / 2, cy - h / 2), w, h, fill=False, ec=BLUE, lw=1.1, ls=(0, (2, 1.5)), zorder=20))
+    else:
+        ax.add_patch(Rectangle((cx - w / 2, cy - h / 2), w, h, fill=False, ec=BLUE, lw=1.3, zorder=20))
+
+
+def scalebar(ax, W, length, label):
+    H = W * 2 / 3
+    x0, y0 = W / 2 - 0.06 * W - length, -H / 2 + 0.08 * H
+    ax.add_patch(FancyBboxPatch((x0 - 0.02 * W, y0 - 0.045 * H), length + 0.04 * W, 0.17 * H,
+                                boxstyle="round,pad=0,rounding_size=%g" % (0.02 * W), fc=BG, ec="none", alpha=0.75, zorder=29))
+    ax.plot([x0, x0 + length], [y0, y0], color=TXT, lw=2.2, solid_capstyle="butt", zorder=30)
+    for xx in (x0, x0 + length):
+        ax.plot([xx, xx], [y0 - 0.015 * H, y0 + 0.015 * H], color=TXT, lw=1.6, zorder=30)
+    ax.text(x0 + length / 2, y0 + 0.035 * H, label, color=TXT, ha="center", va="bottom", fontsize=9, zorder=30)
+
+
+def badge(ax, n, W):
+    H = W * 2 / 3
+    x, y = -W / 2 + 0.065 * W, H / 2 - 0.1 * H
+    ax.add_patch(Circle((x, y), 0.038 * W, color="#0d1222", ec=BLUE, lw=1.2, zorder=40))
+    ax.text(x, y, str(n), color=BLUE, ha="center", va="center", fontsize=10, fontweight="semibold", zorder=41)
+
+
+def stars_bg(ax, W, n=120, col="#59627a"):
+    H = W * 2 / 3
+    ax.scatter(rng.uniform(-W / 2, W / 2, n), rng.uniform(-H / 2, H / 2, n), s=rng.uniform(0.2, 2.0, n), c=col, lw=0, zorder=1)
+
+
+# ----------------------------------------------------------------------------- panels (units noted)
+def p1_earth(ax):  # km
+    W = 30000
+    stars_bg(ax, W)
+    R = 6371
+    ax.add_patch(Circle((0, 0), R * 1.04, color="#9fd3ff", alpha=0.25, lw=0, zorder=4))
+    disc = Circle((0, 0), R, color="#2b6cb0", lw=0, zorder=5)
+    ax.add_patch(disc)
+    for _ in range(16):
+        e = Ellipse(rng.uniform(-R, R, 2) * 0.8, *rng.uniform(800, 2600, 2), angle=rng.uniform(0, 180), color="#3f8f5a", lw=0, zorder=6)
+        ax.add_patch(e); e.set_clip_path(disc)
+    for _ in range(22):
+        e = Ellipse(rng.uniform(-R, R, 2), rng.uniform(1500, 4000), rng.uniform(150, 450), angle=rng.uniform(-30, 30), color="white", alpha=0.35, lw=0, zorder=7)
+        ax.add_patch(e); e.set_clip_path(disc)
+    sh = Rectangle((-R * 1.1, -R * 1.1), R * 0.9, R * 2.2, color="black", alpha=0.45, lw=0, zorder=8)
+    ax.add_patch(sh); sh.set_clip_path(disc)
+    scalebar(ax, W, 5000, "5 000 km")
+    return W
+
+
+def p2_moon(ax):  # km
+    W = 1.0e6
+    stars_bg(ax, W)
+    ax.add_patch(Circle((0, 0), 384400, fill=False, ec=AX, lw=1, zorder=3))
+    glow(ax, 0, 0, 6371 * 1.0, "#5ab0ff", ((4, 0.12), (2.2, 0.3), (1, 1)))
+    th = np.radians(35)
+    glow(ax, 384400 * np.cos(th), 384400 * np.sin(th), 1737 * 2.2, "#d9d9d9", ((5, 0.12), (2.5, 0.35), (1, 1)))
+    prev_box(ax, 30000, 20000, W=W)
+    scalebar(ax, W, 100000, "100 000 km")
+    return W
+
+
+def p3_inner(ax):  # AU
+    W = 4.2
+    stars_bg(ax, W)
+    glow(ax, 0, 0, 0.06, "#ffd166", ((3, 0.08), (1.8, 0.25), (1, 1)))
+    for a, col, ang in [(0.387, "#b9b2a7", 40), (0.723, "#e8c27a", 160), (1.0, "#5ab0ff", 300), (1.524, "#e07a5f", 210)]:
+        ax.add_patch(Circle((0, 0), a, fill=False, ec=AX, lw=0.9, zorder=3))
+        glow(ax, a * np.cos(np.radians(ang)), a * np.sin(np.radians(ang)), 0.025, col)
+    ex, ey = np.cos(np.radians(300)), np.sin(np.radians(300))
+    prev_box(ax, 1.0e6 / 1.496e8, 0.667e6 / 1.496e8, ex, ey, W=W)
+    scalebar(ax, W, 1.0, "1 AU")
+    return W
+
+
+def p4_outer(ax):  # AU
+    W = 105
+    stars_bg(ax, W)
+    glow(ax, 0, 0, 0.9, "#ffd166", ((3, 0.08), (1.8, 0.25), (1, 1)))
+    for a in (0.39, 0.72, 1.0, 1.52):
+        ax.add_patch(Circle((0, 0), a, fill=False, ec=AX, lw=0.5, alpha=0.6, zorder=3))
+    for a, col, ang in [(5.2, "#e3b98a", 20), (9.58, "#e8d6a0", 130), (19.2, "#8fd3e0", 250), (30.1, "#5a7fd6", 330)]:
+        ax.add_patch(Circle((0, 0), a, fill=False, ec=AX, lw=0.9, zorder=3))
+        glow(ax, a * np.cos(np.radians(ang)), a * np.sin(np.radians(ang)), 0.6, col)
+    r = rng.uniform(32, 48, 900); t = rng.uniform(0, 2 * np.pi, 900)
+    ax.scatter(r * np.cos(t), r * np.sin(t), s=0.6, c="#8d97b0", lw=0, alpha=0.7, zorder=2)
+    prev_box(ax, 4.2, 2.8, W=W)
+    scalebar(ax, W, 10, "10 AU")
+    return W
+
+
+def p5_neigh(ax):  # pc
+    W = 12
+    stars_bg(ax, W, 60)
+    glow(ax, 0, 0, 0.09, "#ffd166")
+    known = [(1.34, 200, "#ffe2b0"), (1.83, 95, "#ff9a7a"), (2.4, 300, "#ff9a7a"), (2.64, 20, "#cfe0ff"), (2.9, 150, "#ff9a7a"),
+             (3.2, 330, "#ffb38a"), (3.5, 60, "#ff9a7a"), (3.5, 250, "#ffe9c9"), (3.7, 120, "#ff9a7a"), (4.0, 10, "#ffd9a0")]
+    for d, ang, col in known:
+        glow(ax, d * np.cos(np.radians(ang)), d * np.sin(np.radians(ang)) * 0.95, rng.uniform(0.05, 0.1), col)
+    for _ in range(45):
+        d, ang = rng.uniform(1.5, 6.5), rng.uniform(0, 360)
+        x, y = d * np.cos(np.radians(ang)), d * np.sin(np.radians(ang))
+        if abs(y) < 3.9:
+            glow(ax, x, y, rng.uniform(0.03, 0.065), rng.choice(["#ff9a7a", "#ffb38a", "#ffe2b0", "#ffffff", "#cfe0ff"]))
+    prev_box(ax, 105 / 206265, 70 / 206265, W=W)
+    scalebar(ax, W, 2, "2 pc")
+    return W
+
+
+def p6_milkyway(ax):  # kpc
+    W = 48
+    stars_bg(ax, W, 80)
+    ax.imshow(MW, extent=[-8 - 15, -8 + 15, -15, 15], zorder=2, interpolation="bilinear")
+    glow(ax, 0, 0, 0.25, "#ffd166", ((3, 0.15), (1.8, 0.35), (1, 1)))
+    prev_box(ax, 0.012, 0.008, W=W)
+    scalebar(ax, W, 10, "10 kpc")
+    return W
+
+
+def p7_localgroup(ax):  # kpc
+    W = 1500
+    stars_bg(ax, W, 90)
+    mw_c, m31_c, m33_c = np.array([-330, -60]), np.array([360, 110]), np.array([470, -60])
+
+    def gal(c, size, ang, incl):
+        im = ax.imshow(MW, extent=[-size / 2, size / 2, -size / 2, size / 2], zorder=3, interpolation="bilinear")
+        im.set_transform(Affine2D().scale(1, incl).rotate_deg(ang).translate(*c) + ax.transData)
+        for f, a in ((3.2, 0.06), (2.0, 0.12), (1.2, 0.22)):
+            ax.add_patch(Ellipse(tuple(c), size * f, size * f * max(incl, 0.45), angle=ang, color="#cfe0ff", alpha=a, lw=0, zorder=2))
+    gal(mw_c, 30, 0, 1.0)
+    gal(m31_c, 46, 38, 0.32)
+    gal(m33_c, 18, -20, 0.6)
+    for c, n, s in [(mw_c, 14, 90), (m31_c, 22, 110), (np.array([0, 0]), 10, 450)]:
+        p = c + rng.normal(0, s, (n, 2))
+        for x, y in p:
+            if abs(x) < W / 2 * 0.95 and abs(y) < W / 3 * 0.9:
+                glow(ax, x, y, rng.uniform(2.5, 5), "#aab6cc", ((2.5, 0.08), (1, 0.8)))
+    prev_box(ax, 48, 32, *(mw_c + [8, 0]), W=W)
+    scalebar(ax, W, 500, "500 kpc")
+    return W
+
+
+def p8_web(ax):  # Mpc
+    W = 300
+    H = 200
+    web = WEB[:683]
+    gal = GAL[:683]
+    ax.imshow(web, extent=[-W / 2, W / 2, -H / 2, H / 2], zorder=1, interpolation="bilinear", alpha=0.55)
+    ax.imshow(gal, extent=[-W / 2, W / 2, -H / 2, H / 2], zorder=2, interpolation="bilinear")
+    prev_box(ax, 1.5, 1.0, W=W)
+    scalebar(ax, W, 100, "100 Mpc")
+    return W
+
+
+def p9_universe(ax):  # Gpc
+    W = 45
+    n = 1400
+    k = np.fft.fftfreq(n) * n
+    K = np.hypot(*np.meshgrid(k, k)); K[0, 0] = 1
+    f = np.fft.ifft2(np.fft.fft2(rng.normal(size=(n, n))) * K ** -0.6 * np.exp(-(K / 300) ** 2)).real
+    f = np.exp(1.1 * f / f.std())
+    yy, xx = np.mgrid[0:n, 0:n]
+    r = np.hypot(xx - n / 2 + 0.5, yy - n / 2 + 0.5) / (n / 2)
+    rgb = matplotlib.colormaps["magma"](np.clip(np.log10(f) / 1.6 + 0.45, 0, 1))[..., :3] * 0.85
+    rim = np.exp(-0.5 * ((r - 0.975) / 0.022) ** 2)[..., None] * np.array([1.0, 0.59, 0.24])
+    img = np.clip(rgb * (r < 0.955)[..., None] + rim, 0, 1)
+    a = (r < 1.0).astype(float)
+    R = 14.3
+    ax.imshow(np.dstack([img, a]), extent=[-R, R, -R, R], zorder=2, interpolation="bilinear")
+    glow(ax, 0, 0, 0.12, "#5ab0ff", ((2.5, 0.2), (1, 1)))
+    prev_box(ax, 0.3, 0.2, W=W)
+    scalebar(ax, W, 10, "10 Gpc")
+    return W
+
+
+PANELS = [p1_earth, p2_moon, p3_inner, p4_outer, p5_neigh, p6_milkyway, p7_localgroup, p8_web, p9_universe]
+NAMES = ["earth", "earth_moon", "inner_solar_system", "outer_solar_system", "solar_neighbourhood",
+         "milky_way", "local_group", "cosmic_web", "observable_universe"]
+
+
+def draw(ax, i):
+    ax.set_facecolor(BG)
+    W = PANELS[i](ax)
+    H = W * 2 / 3
+    ax.set_xlim(-W / 2, W / 2); ax.set_ylim(-H / 2, H / 2)
+    ax.set_aspect("equal"); ax.set_xticks([]); ax.set_yticks([])
+    for s in ax.spines.values():
+        s.set_visible(False)
+    clip = FancyBboxPatch((0, 0), 1, 1, boxstyle="round,pad=0,rounding_size=0.035", transform=ax.transAxes,
+                          fc="none", ec=EDGE, lw=1.2, zorder=50, mutation_aspect=1.5)
+    ax.add_patch(clip)
+    for art in ax.get_children():
+        if art is not clip and hasattr(art, "set_clip_path") and art.get_clip_path() is None:
+            art.set_clip_path(clip)
+    badge(ax, i + 1, W)
+
+
+# ---- full page: A4 landscape, 3 x 3
+mm = 1 / 25.4
+fig = plt.figure(figsize=(297 * mm, 210 * mm), facecolor=BG)
+m, g = 10.5, 6.0
+pw = (297 - 2 * m - 2 * g) / 3
+ph = pw * 2 / 3
+top = (210 - (3 * ph + 2 * g)) / 2
+for i in range(9):
+    r, c = divmod(i, 3)
+    x0 = (m + c * (pw + g)) / 297
+    y0 = 1 - (top + (r + 1) * ph + r * g) / 210
+    ax = fig.add_axes([x0, y0, pw / 297, ph / 210])
+    draw(ax, i)
+    if c < 2:
+        fig.text((m + (c + 1) * (pw + g) - g / 2) / 297, y0 + ph / 210 / 2, "›", color=BLUE, ha="center", va="center", fontsize=16)
+fig.savefig(OUT + "/scale_of_the_universe_A4.pdf", facecolor=BG)
+fig.savefig(OUT + "/scale_of_the_universe_A4.png", facecolor=BG, dpi=200)
+plt.close(fig)
+
+# ---- individual panels, 3:2
+for i in range(9):
+    fig = plt.figure(figsize=(6, 4), facecolor=BG)
+    ax = fig.add_axes([0.01, 0.015, 0.98, 0.97])
+    draw(ax, i)
+    base = f"{OUT}/panels/{i + 1:02d}_{NAMES[i]}"
+    fig.savefig(base + ".pdf", facecolor=BG)
+    fig.savefig(base + ".png", facecolor=BG, dpi=300)
+    plt.close(fig)
+print("done")

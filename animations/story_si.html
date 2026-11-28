@@ -1,0 +1,351 @@
+<!DOCTYPE html>
+<html lang="si">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>විශ්ව විද්‍යාව: සජීවිකරණ කතාව</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Abhaya+Libre:wght@400;700&family=Noto+Sans+Sinhala:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+  :root { --bg:#05060f; --card:#0c1020; --line:#1d2336; --ink:#e8ecf4; --dim:#9aa3b5; --accent:#7fc8ff; }
+  * { box-sizing:border-box; }
+  body { margin:0; background:var(--bg); color:var(--ink);
+         font-family:"Abhaya Libre","Noto Sans Sinhala","Iskoola Pota","Sinhala Sangam MN",serif;
+         font-size:18px; line-height:1.75; }
+  h1, h2, h3, .num, .marker { font-family:"Noto Sans Sinhala","Iskoola Pota","Sinhala Sangam MN",sans-serif; }
+  header { max-width:1440px; margin:0 auto; padding:56px 24px 8px; }
+  header h1 { font-size:clamp(28px,4vw,42px); line-height:1.35; margin:0 0 10px; }
+  header p { color:var(--dim); margin:0 0 6px; max-width:760px; }
+  main { max-width:1440px; margin:0 auto; padding:16px 24px 80px; position:relative; }
+  main::before { content:""; position:absolute; left:47px; top:30px; bottom:60px; width:2px;
+                  background:linear-gradient(var(--accent),#3a78c2 40%,#ff9f43); opacity:.45; }
+  .chapter { display:grid; grid-template-columns:48px 1fr; gap:22px; margin:42px 0 0; }
+  .marker span { display:grid; place-items:center; width:48px; height:48px; border-radius:50%;
+                  background:var(--card); border:2px solid var(--accent); color:var(--accent);
+                  font-weight:700; position:relative; z-index:1; }
+  h2 { font-size:24px; line-height:1.4; margin:4px 0 16px; }
+  h2 small { display:block; font-size:14px; font-weight:400; color:var(--dim); }
+  .hero { margin:0 0 22px; }
+  .hero img { width:100%; aspect-ratio:3/1; object-fit:cover; display:block; border-radius:14px; border:1px solid var(--line); }
+  .hero figcaption { color:var(--dim); font-size:16px; margin-top:8px; }
+  .grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(min(380px,100%),1fr)); gap:26px; }
+  .tile { margin:0; background:var(--card); border:1px solid var(--line); border-radius:14px; overflow:hidden; }
+  .frame { position:relative; aspect-ratio:1/1; background:#000; }
+  .frame video { width:100%; height:100%; display:block; object-fit:cover; cursor:pointer; }
+  .num { position:absolute; top:10px; left:10px; min-width:30px; height:30px; padding:0 8px; border-radius:15px;
+          background:rgba(5,6,15,.7); border:1px solid var(--accent); color:var(--accent);
+          font-size:14px; display:grid; place-items:center; }
+  figcaption { padding:14px 16px 18px; }
+  figcaption h3 { font-size:20px; line-height:1.45; margin:0 0 6px; color:#fff; }
+  figcaption p { margin:0; font-size:17px; color:#c9d2e3; }
+  footer { max-width:1440px; margin:0 auto; padding:0 24px 48px; color:var(--dim); font-size:15px; }
+  @media (max-width:600px) {
+    main::before { left:39px; } .chapter { grid-template-columns:32px 1fr; gap:14px; }
+    .marker span { width:32px; height:32px; font-size:14px; }
+  }
+</style>
+</head>
+<body>
+<header>
+  <h1>විශ්ව විද්‍යාව: සජීවිකරණ කතාව</h1>
+  <p>මහා පිපිරීමේ සිට අද දක්වා, විශ්වයේ කතාව කුඩා සජීවිකරණ වලින්. </p>
+</header>
+<main>
+  <section class="chapter">
+    <div class="marker"><span>0</span></div>
+    <div class="body">
+      <h2><small>පරිච්ඡේදය 0</small>අහස දෙස බැලීම</h2>
+      <figure class="hero"><img src="banners/s00.jpg" alt="" loading="lazy"><figcaption>වමේ සිට දකුණට: පෘථිවිය, සූර්ය මණ්ඩලය, ආසන්න තාරකා, ක්ෂීරපථය, අපේ මන්දාකිනි කණ්ඩායම හා විශ්ව ජාලය. සෑම රූපයකම, වමේ රූපය කුඩා කොටසක් ලෙස ඇතුළත් වේ.</figcaption></figure>
+      <div class="grid">
+      <figure class="tile" id="ch06-1_powers_of_ten">
+        <div class="frame"><video src="videos/ch06-1_powers_of_ten.mp4" poster="posters/ch06-1_powers_of_ten.jpg" muted loop playsinline preload="none"></video><span class="num">1</span></div>
+        <figcaption><h3>පරිමාණ ඉණිමග</h3><p>පෘථිවියේ සිට සූර්ය මණ්ඩලය, ආසන්න තාරකා, ක්ෂීරපථය, Andromeda හා විශ්ව ජාලය හරහා නිරීක්ෂණය කළ හැකි විශ්වය දක්වා අපි පිටතට යමු. සියල්ල නියම ප්‍රමාණයෙන් ඇඳ ඇත.</p></figcaption>
+      </figure>
+      <figure class="tile" id="ch06-1_parallax">
+        <div class="frame"><video src="videos/ch06-1_parallax.mp4" poster="posters/ch06-1_parallax.jpg" muted loop playsinline preload="none"></video><span class="num">2</span></div>
+        <figcaption><h3>ලම්බනය</h3><p>පෘථිවිය සූර්යයා වටා ගමන් කරන විට, ආසන්න තාරකාවක් දුර පසුබිම ඉදිරියේ එහා මෙහා යන බවක් පෙනේ. මෙම කොණයෙන් තාරකාවට ඇති දුර මැනිය හැක.</p></figcaption>
+      </figure>
+      <figure class="tile" id="ch06-2_homogeneity">
+        <div class="frame"><video src="videos/ch06-2_homogeneity.mp4" poster="posters/ch06-2_homogeneity.jpg" muted loop playsinline preload="none"></video><span class="num">3</span></div>
+        <figcaption><h3>විශාල පරිමාණයකදී එකසමාන විශ්වය</h3><p>විශ්ව ජාලය ක්‍රමයෙන් විශාල කොටු වලට බෙදා එහි සාමාන්‍ය අගය ගත් විට, කොටු අතර වෙනස ක්‍රමයෙන් නැති වේ. විශාල පරිමාණයකදී විශ්වය සෑම තැනකම එකසමාන ය.</p></figcaption>
+      </figure>
+      </div>
+    </div>
+  </section>
+  <section class="chapter">
+    <div class="marker"><span>1</span></div>
+    <div class="body">
+      <h2><small>පරිච්ඡේදය 1</small>මුල් මොහොත</h2>
+      <figure class="hero"><img src="banners/s01.jpg" alt="" loading="lazy"><figcaption>උද්ධමනය අතරේදී එකම කලාපය කාල පහකදී: එය විශාල වන විට ක්වාන්ටම් කම්පන නිශ්චල වී, දිගු වී ඉතිරි වේ.</figcaption></figure>
+      <div class="grid">
+      <figure class="tile" id="ch13-4_inflation_fluctuations">
+        <div class="frame"><video src="videos/ch13-4_inflation_fluctuations.mp4" poster="posters/ch13-4_inflation_fluctuations.jpg" muted loop playsinline preload="none"></video><span class="num">4</span></div>
+        <figcaption><h3>උද්ධමනය</h3><p>ක්වාන්ටම් කම්පන සහිත ඉතා කුඩා කලාපයක් අතිශය වේගයෙන් විශාල වේ. මෙම කම්පන පසුව මන්දාකිනි හා විශ්ව ජාලය සැදීමට බීජ බවට පත් වේ.</p></figcaption>
+      </figure>
+      <figure class="tile" id="ch13-2_hubble_sphere">
+        <div class="frame"><video src="videos/ch13-2_hubble_sphere.mp4" poster="posters/ch13-2_hubble_sphere.jpg" muted loop playsinline preload="none"></video><span class="num">5</span></div>
+        <figcaption><h3>හකුළන Hubble ගෝලය</h3><p>උද්ධමනය අතරේදී Hubble දුර (නිල් පටිය) හකුළා යයි. තරංග එයට වඩා දිගු වූ විට නිශ්චල වේ; පසුව එය නැවත විශාල වන විට තරංග නැවත කම්පනය වේ.</p></figcaption>
+      </figure>
+      <figure class="tile" id="ch13-3_inflaton_roll">
+        <div class="frame"><video src="videos/ch13-3_inflaton_roll.mp4" poster="posters/ch13-3_inflaton_roll.jpg" muted loop playsinline preload="none"></video><span class="num">6</span></div>
+        <figcaption><h3>උද්ධමන ක්ෂේත්‍රය පෙරළීම</h3><p>උද්ධමනය ඇති කරන ක්ෂේත්‍රය සමතල භූමියක් දිගේ හෙමින් පෙරළී, පසුව පහළම ස්ථානයට වැටී කම්පනය වේ. එම ශක්තියෙන් උනු අංශු සුප සැදේ.</p></figcaption>
+      </figure>
+      </div>
+    </div>
+  </section>
+  <section class="chapter">
+    <div class="marker"><span>2</span></div>
+    <div class="body">
+      <h2><small>පරිච්ඡේදය 2</small>මුල් තත්පරය</h2>
+      <figure class="hero"><img src="banners/s02.jpg" alt="" loading="lazy"><figcaption>වමේ සිට දකුණට විශ්වය සිසිල් වේ: අංශු හා ප්‍රති-අංශු යුගල විනාශ වී (සුදු දීප්ති) ෆෝටෝන (කහ) සැදේ; පදාර්ථයේ කුඩා අතිරික්තයක් පමණක් ඉතිරි වේ.</figcaption></figure>
+      <div class="grid">
+      <figure class="tile" id="ch10-6_cooling_universe">
+        <div class="frame"><video src="videos/ch10-6_cooling_universe.mp4" poster="posters/ch10-6_cooling_universe.jpg" muted loop playsinline preload="none"></video><span class="num">7</span></div>
+        <figcaption><h3>සිසිල් වන විශ්වය</h3><p>විශ්වය සිසිල් වන විට අංශු හා ප්‍රති-අංශු යුගල එකිනෙක විනාශ වී ෆෝටෝන බවට පත් වේ. පදාර්ථයේ කුඩා අතිරික්තයක් පමණක් ඉතිරි වේ.</p></figcaption>
+      </figure>
+      <figure class="tile" id="ch08-4_density_eras">
+        <div class="frame"><video src="videos/ch08-4_density_eras.mp4" poster="posters/ch08-4_density_eras.jpg" muted loop playsinline preload="none"></video><span class="num">8</span></div>
+        <figcaption><h3>විකිරණය, පදාර්ථය හා අඳුරු ශක්තිය</h3><p>විශ්වය ප්‍රසාරණය වන විට විකිරණයේ ඝනත්වය වඩාත් වේගයෙන් අඩු වේ, පදාර්ථයේ ඝනත්වය මදක් හෙමින් අඩු වේ, අඳුරු ශක්තිය වෙනස් නොවේ. එබැවින් එකින් එක යුගය ආධිපත්‍ය කරයි.</p></figcaption>
+      </figure>
+      </div>
+    </div>
+  </section>
+  <section class="chapter">
+    <div class="marker"><span>3</span></div>
+    <div class="body">
+      <h2><small>පරිච්ඡේදය 3</small>විශ්වයේ මුල් මිනිත්දු තුන</h2>
+      <figure class="hero"><img src="banners/s03.jpg" alt="" loading="lazy"><figcaption>නිදහස් ප්‍රෝටෝන (රතු) හා න්‍යූට්‍රෝන (අළු) මුලින් ඩ්‍යුටෙරියම් බවට, පසුව හීලියම් බවට එකතු වේ. අවසානයේ පදාර්ථයෙන් හතරෙන් එකක් පමණ හීලියම් වේ (වලල්ල).</figcaption></figure>
+      <div class="grid">
+      <figure class="tile" id="ch11-3_helium_formation">
+        <div class="frame"><video src="videos/ch11-3_helium_formation.mp4" poster="posters/ch11-3_helium_formation.jpg" muted loop playsinline preload="none"></video><span class="num">9</span></div>
+        <figcaption><h3>හීලියම් සැදීම</h3><p>උනු ප්ලාස්මාව තුළ ප්‍රෝටෝන (රතු) හා න්‍යූට්‍රෝන (අළු) එකතු වී හීලියම් න්‍යෂ්ටි සැදේ. මිනිත්තු කිහිපයකින් පදාර්ථයෙන් හතරෙන් එකක් පමණ හීලියම් බවට පත් වේ.</p></figcaption>
+      </figure>
+      <figure class="tile" id="ch11-2_bbn_abundances">
+        <div class="frame"><video src="videos/ch11-2_bbn_abundances.mp4" poster="posters/ch11-2_bbn_abundances.jpg" muted loop playsinline preload="none"></video><span class="num">10</span></div>
+        <figcaption><h3>මුල් මිනිත්තු වල මූලාවයව</h3><p>කාලය සමග න්‍යූට්‍රෝන, ප්‍රෝටෝන, ඩ්‍යුටෙරියම්, හීලියම් හා ලිතියම් ප්‍රමාණයන් වෙනස් වන ආකාරයයි. මිනිත්තු 20 කට පසු සංයුතිය ස්ථිර වේ.</p></figcaption>
+      </figure>
+      </div>
+    </div>
+  </section>
+  <section class="chapter">
+    <div class="marker"><span>4</span></div>
+    <div class="body">
+      <h2><small>පරිච්ඡේදය 4</small>දීර්ඝ මීදුම</h2>
+      <figure class="hero"><img src="banners/s04.jpg" alt="" loading="lazy"><figcaption>ප්ලාස්මාව තුළ ෆෝටෝන (කහ) බෙබද්දා යමින් නිතර විසිරේ; ඝන කලාප වටා ශබ්ද තරංග වලලු ක්‍රමයෙන් විශාල වේ.</figcaption></figure>
+      <div class="grid">
+      <figure class="tile" id="ch12-4_sound_shell">
+        <div class="frame"><video src="videos/ch12-4_sound_shell.mp4" poster="posters/ch12-4_sound_shell.jpg" muted loop playsinline preload="none"></video><span class="num">11</span></div>
+        <figcaption><h3>විශ්වයේ ශබ්ද තරංගය</h3><p>ඝන කලාපයකින් ප්ලාස්මාව තුළ ශබ්ද තරංගයක් පිටතට ගමන් කරයි. ආලෝකය නිදහස් වූ විට එය නතර වී, විශ්ව ජාලයේ අදටත් පෙනෙන සලකුණක් ඉතිරි කරයි.</p></figcaption>
+      </figure>
+      </div>
+    </div>
+  </section>
+  <section class="chapter">
+    <div class="marker"><span>5</span></div>
+    <div class="body">
+      <h2><small>පරිච්ඡේදය 5</small>පැරණිතම ආලෝකය</h2>
+      <figure class="hero"><img src="banners/s05.jpg" alt="" loading="lazy"><figcaption>වමේ මීදුම තුළ ෆෝටෝන විසිරේ; ඉලෙක්ට්‍රෝන ප්‍රෝටෝන සමග එකතු වූ විට මීදුම පැහැදිලි වී, ආලෝකය කෙලින්ම පැරණිතම ආලෝකය (CMB) ලෙස ගමන් කරයි.</figcaption></figure>
+      <div class="grid">
+      <figure class="tile" id="ch12-2_recombination">
+        <div class="frame"><video src="videos/ch12-2_recombination.mp4" poster="posters/ch12-2_recombination.jpg" muted loop playsinline preload="none"></video><span class="num">12</span></div>
+        <figcaption><h3>මීදුම පැහැදිලි වේ</h3><p>නිදහස් ඉලෙක්ට්‍රෝන ආලෝකය විසුරුවා හරින නිසා ප්ලාස්මාව මීදුමක් වැනි ය. ඉලෙක්ට්‍රෝන ප්‍රෝටෝන සමග එකතු වූ විට මීදුම පැහැදිලි වී ආලෝකය නිදහසේ ගමන් කරයි.</p></figcaption>
+      </figure>
+      <figure class="tile" id="ch12-3_cmb_sky">
+        <div class="frame"><video src="videos/ch12-3_cmb_sky.mp4" poster="posters/ch12-3_cmb_sky.jpg" muted loop playsinline preload="none"></video><span class="num">13</span></div>
+        <figcaption><h3>විශ්ව ක්ෂුද්‍ර තරංග පසුබිම</h3><p>අහසේ සෑම දිශාවකම එකම උෂ්ණත්වයෙන් යුතු, එහෙත් ලක්ෂයෙන් එකක් පමණ කුඩා වෙනස්වීම් සහිත පැරණිතම ආලෝකය. රතු මදක් උනු, නිල් මදක් සීතල.</p></figcaption>
+      </figure>
+      <figure class="tile" id="ch12-1_blackbody_cooling">
+        <div class="frame"><video src="videos/ch12-1_blackbody_cooling.mp4" poster="posters/ch12-1_blackbody_cooling.jpg" muted loop playsinline preload="none"></video><span class="num">14</span></div>
+        <figcaption><h3>සිසිල් වන විකිරණය</h3><p>විශ්වය ප්‍රසාරණය වන විට විකිරණයේ වර්ණාවලියේ හැඩය එලෙසම පවතී; එහෙත් එහි ශක්තිය අඩු වී උච්චතම ලක්ෂය අඩු සංඛ්‍යාතයකට මාරු වේ.</p></figcaption>
+      </figure>
+      </div>
+    </div>
+  </section>
+  <section class="chapter">
+    <div class="marker"><span>6</span></div>
+    <div class="body">
+      <h2><small>පරිච්ඡේදය 6</small>අඳුරු යුගය</h2>
+      <figure class="hero"><img src="banners/s06.jpg" alt="" loading="lazy"><figcaption>වමේ සිට දකුණට කාලය: ගුරුත්වය මගින් සුසර විශ්වය ක්‍රමයෙන් විශ්ව ජාලය බවට පත් වේ.</figcaption></figure>
+      <div class="grid">
+      <figure class="tile" id="ch15-3_dark_ages_web_growth">
+        <div class="frame"><video src="videos/ch15-3_dark_ages_web_growth.mp4" poster="posters/ch15-3_dark_ages_web_growth.jpg" muted loop playsinline preload="none"></video><span class="num">15</span></div>
+        <figcaption><h3>විශ්ව ජාලය වැඩීම</h3><p>තාරකා නොමැති අඳුරු යුගයේ ගුරුත්වය මගින් කුඩා ඝනත්ව වෙනස්වීම් වර්ධනය වී විශ්ව ජාලය සැදේ.</p></figcaption>
+      </figure>
+      <figure class="tile" id="ch07-5_redshift_wave">
+        <div class="frame"><video src="videos/ch07-5_redshift_wave.mp4" poster="posters/ch07-5_redshift_wave.jpg" muted loop playsinline preload="none"></video><span class="num">16</span></div>
+        <figcaption><h3>රතු විචලනය</h3><p>ආලෝක තරංගයක් ගමන් කරන අතර අවකාශය ප්‍රසාරණය වන නිසා එහි තරංග ආයාමය දිගු වේ. නිල් ආලෝකය රතු දෙසට මාරු වේ.</p></figcaption>
+      </figure>
+      <figure class="tile" id="ch07-3_hubble_any_galaxy">
+        <div class="frame"><video src="videos/ch07-3_hubble_any_galaxy.mp4" poster="posters/ch07-3_hubble_any_galaxy.jpg" muted loop playsinline preload="none"></video><span class="num">17</span></div>
+        <figcaption><h3>විශ්වයට කෙන්ද්‍රයක් නැත</h3><p>සෑම මන්දාකිනියක්ම අනිත් මන්දාකිනි තමන්ගෙන් ඉවතට යන බව දකී; දුර වැඩි වන තරමට වේගය ද වැඩි වේ. කුමන මන්දාකිනියක සිට බැලුව ද එකම රූපය පෙනේ.</p></figcaption>
+      </figure>
+      <figure class="tile" id="ch08-1_dust_sphere">
+        <div class="frame"><video src="videos/ch08-1_dust_sphere.mp4" poster="posters/ch08-1_dust_sphere.jpg" muted loop playsinline preload="none"></video><span class="num">18</span></div>
+        <figcaption><h3>ගුරුත්වය යටතේ ප්‍රසාරණය</h3><p>එකම ස්කන්ධය සහ වෙනස් ශක්තීන් සහිත දූවිලි ගෝල තුනක්: එකක් නැවත හකුළා වැටේ (රතු), එකක් සීමාවේ පවතී (සුදු), එකක් සදාකාලිකව ප්‍රසාරණය වේ (නිල්).</p></figcaption>
+      </figure>
+      <figure class="tile" id="ch08-5_expansion_histories">
+        <div class="frame"><video src="videos/ch08-5_expansion_histories.mp4" poster="posters/ch08-5_expansion_histories.jpg" muted loop playsinline preload="none"></video><span class="num">19</span></div>
+        <figcaption><h3>විශ්ව ආකෘති වල ඉතිහාසය</h3><p>විවිධ විශ්ව ආකෘති වලට අනුව ප්‍රසාරණයේ පරිමාණය කාලය සමග වෙනස් වන ආකාරයයි. සියල්ල අද (සුදු තිත) එකම වේගයෙන් ප්‍රසාරණය වේ.</p></figcaption>
+      </figure>
+      <figure class="tile" id="ch15-3_growth_factor">
+        <div class="frame"><video src="videos/ch15-3_growth_factor.mp4" poster="posters/ch15-3_growth_factor.jpg" muted loop playsinline preload="none"></video><span class="num">20</span></div>
+        <figcaption><h3>ව්‍යූහ වල වර්ධනය</h3><p>පදාර්ථය පමණක් ඇති විශ්වයක (අළු) ඝනත්ව වෙනස්වීම් නොනැවතී වැඩේ; අඳුරු ශක්තිය ආධිපත්‍ය කරන විට වර්ධනය මන්දගාමී වේ (කොළ).</p></figcaption>
+      </figure>
+      <figure class="tile" id="ch17-6_global_21cm">
+        <div class="frame"><video src="videos/ch17-6_global_21cm.mp4" poster="posters/ch17-6_global_21cm.jpg" muted loop playsinline preload="none"></video><span class="num">21</span></div>
+        <figcaption><h3>ගෝලීය සෙන්ටිමීටර් 21 සංඥාව</h3><p>අහසේ සාමාන්‍ය සෙන්ටිමීටර් 21 සංඥාව කාලය සමග වෙනස් වන ආකාරයයි: අඳුරු යුගයේ නොගැඹුරු අවශෝෂණය, විශ්ව උදාවේ ගැඹුරු අවශෝෂණය, පසුව විමෝචනය.</p></figcaption>
+      </figure>
+      </div>
+    </div>
+  </section>
+  <section class="chapter">
+    <div class="marker"><span>7</span></div>
+    <div class="body">
+      <h2><small>පරිච්ඡේදය 7</small>පළමු තාරකා</h2>
+      <figure class="hero"><img src="banners/s07.jpg" alt="" loading="lazy"><figcaption>වමේ සිට දකුණට: විශ්ව ජාලයේ ඝන ග්‍රන්ථි වල පළමු තාරකා එකින් එක දල්වේ.</figcaption></figure>
+      <div class="grid">
+      <figure class="tile" id="ch17-2_first_stars">
+        <div class="frame"><video src="videos/ch17-2_first_stars.mp4" poster="posters/ch17-2_first_stars.jpg" muted loop playsinline preload="none"></video><span class="num">22</span></div>
+        <figcaption><h3>පළමු තාරකා</h3><p>විශ්ව ජාලයේ වඩාත් ඝන කලාප වල පළමු තාරකා දල්වේ. මෙම ආලෝකය විශ්වයේ අඳුරු යුගය අවසන් කරයි.</p></figcaption>
+      </figure>
+      <figure class="tile" id="ch15-2_jeans">
+        <div class="frame"><video src="videos/ch15-2_jeans.mp4" poster="posters/ch15-2_jeans.jpg" muted loop playsinline preload="none"></video><span class="num">23</span></div>
+        <figcaption><h3>ගුරුත්වය හා පීඩනය</h3><p>කුඩා වලාකුලක පීඩනය ජය ගෙන එය කම්පනය වේ. විශාල වලාකුලක ගුරුත්වය ජය ගෙන එය කඩා වැටී මැද උනු වේ.</p></figcaption>
+      </figure>
+      <figure class="tile" id="ch15-6_spherical_collapse">
+        <div class="frame"><video src="videos/ch15-6_spherical_collapse.mp4" poster="posters/ch15-6_spherical_collapse.jpg" muted loop playsinline preload="none"></video><span class="num">24</span></div>
+        <figcaption><h3>ගෝලාකාර කඩා වැටීම</h3><p>ඝන ගෝලයක් (තැම්බිලි) මුලින් විශ්වය සමග ප්‍රසාරණය වී, නතර වී, කඩා වැටී ස්ථායී halo එකක් බවට පත් වේ; අනිත් පදාර්ථය දිගටම ප්‍රසාරණය වේ.</p></figcaption>
+      </figure>
+      <figure class="tile" id="ch15-7_hierarchical_merging">
+        <div class="frame"><video src="videos/ch15-7_hierarchical_merging.mp4" poster="posters/ch15-7_hierarchical_merging.jpg" muted loop playsinline preload="none"></video><span class="num">25</span></div>
+        <figcaption><h3>කුඩා කොටස් එකතු වී විශාල වේ</h3><p>කුඩා පදාර්ථ ගුලි මුලින්ම සැදී, ක්‍රමයෙන් එකතු වී විශාල halo බවට පත් වේ.</p></figcaption>
+      </figure>
+      </div>
+    </div>
+  </section>
+  <section class="chapter">
+    <div class="marker"><span>8</span></div>
+    <div class="body">
+      <h2><small>පරිච්ඡේදය 8</small>විශ්වය එළිය වේ</h2>
+      <figure class="hero"><img src="banners/s08.jpg" alt="" loading="lazy"><figcaption>වමේ සිට දකුණට: උදාසීන හයිඩ්‍රජන් (කොළ) තුළ අයනීකෘත බුබුලු (අඳුරු) වැඩී එකතු වේ.</figcaption></figure>
+      <div class="grid">
+      <figure class="tile" id="ch17-4_reionization_bubbles">
+        <div class="frame"><video src="videos/ch17-4_reionization_bubbles.mp4" poster="posters/ch17-4_reionization_bubbles.jpg" muted loop playsinline preload="none"></video><span class="num">26</span></div>
+        <figcaption><h3>පුනරයනීකරණය</h3><p>මුල් මන්දාකිනි වලින් පිටවන පාරජම්බුල ආලෝකය අවට හයිඩ්‍රජන් අයනීකරණය කර බුබුලු සාදයි. බුබුලු වැඩී එකතු වී අවසානයේ මුළු විශ්වයම අයනීකරණය වේ. අඳුරු = අයනීකෘත, කොළ = උදාසීන හයිඩ්‍රජන්.</p></figcaption>
+      </figure>
+      <figure class="tile" id="ch17-6_21cm_lightcone">
+        <div class="frame"><video src="videos/ch17-6_21cm_lightcone.mp4" poster="posters/ch17-6_21cm_lightcone.jpg" muted loop playsinline preload="none"></video><span class="num">27</span></div>
+        <figcaption><h3>සෙන්ටිමීටර් 21 ආලෝක කෝනුව</h3><p>ඉහළ: පුනරයනීකරණය අතර වෙනස් වන සෙන්ටිමීටර් 21 සිතියම. පහළ: එම කොටස් වලින් සැදූ ආලෝක කෝනුව; වමේ සිට දකුණට කාලය ඉදිරියට යයි.</p></figcaption>
+      </figure>
+      <figure class="tile" id="ch17-5_lyman_alpha_forest">
+        <div class="frame"><video src="videos/ch17-5_lyman_alpha_forest.mp4" poster="posters/ch17-5_lyman_alpha_forest.jpg" muted loop playsinline preload="none"></video><span class="num">28</span></div>
+        <figcaption><h3>Lyman-α වනය</h3><p>ක්වාසාරයක ආලෝකය අප වෙත එන අතර හයිඩ්‍රජන් වලාකුලු එකින් එක අවශෝෂණ රේඛා සාදයි. වඩා පැරණි, උදාසීන විශ්වයක මෙම රේඛා එකතු වී ආලෝකය සම්පූර්ණයෙන්ම නැති වේ.</p></figcaption>
+      </figure>
+      </div>
+    </div>
+  </section>
+  <section class="chapter">
+    <div class="marker"><span>9</span></div>
+    <div class="body">
+      <h2><small>පරිච්ඡේදය 9</small>මන්දාකිනි හා විශ්ව දැලය</h2>
+      <figure class="hero"><img src="banners/s09.jpg" alt="" loading="lazy"><figcaption>මන්දාකිනි (සුදු) විශ්ව ජාලයේ තන්තු හා ග්‍රන්ථි දිගේ පිහිටයි; දකුණට එක මන්දාකිනියක් විශාල කර ඇත.</figcaption></figure>
+      <div class="grid">
+      <figure class="tile" id="ch16-6_today_galaxies_on_web">
+        <div class="frame"><video src="videos/ch16-6_today_galaxies_on_web.mp4" poster="posters/ch16-6_today_galaxies_on_web.jpg" muted loop playsinline preload="none"></video><span class="num">29</span></div>
+        <figcaption><h3>මන්දාකිනි විශ්ව ජාලය එළිය කරයි</h3><p>මන්දාකිනි අඳුරු පදාර්ථ විශ්ව ජාලයේ තන්තු හා ග්‍රන්ථි දිගේ පිහිටයි.</p></figcaption>
+      </figure>
+      <figure class="tile" id="ch16-5_bias">
+        <div class="frame"><video src="videos/ch16-5_bias.mp4" poster="posters/ch16-5_bias.jpg" muted loop playsinline preload="none"></video><span class="num">30</span></div>
+        <figcaption><h3>මන්දාකිනි පක්ෂග්‍රාහීත්වය</h3><p>මන්දාකිනි සැදෙන්නේ ඝනත්වය සීමාවකට වඩා වැඩි තැන වල පමණි. සීමාව අඩු කරන විට වැඩි මන්දාකිනි පෙනේ; වඩාත් දුර්ලභ මන්දාකිනි වඩාත් එකතු වී පිහිටයි.</p></figcaption>
+      </figure>
+      <figure class="tile" id="ch14-3_lensing">
+        <div class="frame"><video src="videos/ch14-3_lensing.mp4" poster="posters/ch14-3_lensing.jpg" muted loop playsinline preload="none"></video><span class="num">31</span></div>
+        <figcaption><h3>ගුරුත්වාකර්ෂණ කාච</h3><p>විශාල මන්දාකිනි පොකුරක් පිටුපස ඇති මන්දාකිනි වල ආලෝකය නැමී, ඔවුන්ගේ රූප දිගු වී චාප හා වලලු බවට පත් වේ.</p></figcaption>
+      </figure>
+      <figure class="tile" id="ch14-2_bullet_cluster">
+        <div class="frame"><video src="videos/ch14-2_bullet_cluster.mp4" poster="posters/ch14-2_bullet_cluster.jpg" muted loop playsinline preload="none"></video><span class="num">32</span></div>
+        <figcaption><h3>Bullet පොකුර</h3><p>මන්දාකිනි පොකුරු දෙකක් ගැටෙන විට අඳුරු පදාර්ථය (දම්) හා මන්දාකිනි (සුදු) එකිනෙක හරහා යයි; උනු වායුව (රෝස) ගැටී මැද නතර වේ.</p></figcaption>
+      </figure>
+      </div>
+    </div>
+  </section>
+  <section class="chapter">
+    <div class="marker"><span>10</span></div>
+    <div class="body">
+      <h2><small>පරිච්ඡේදය 10</small>සූර්යයා හා පෘථිවිය</h2>
+      <figure class="hero"><img src="banners/s10.jpg" alt="" loading="lazy"><figcaption>ක්ෂීරපථය හා එහි සූර්යයා (කහ තිත), සූර්ය මණ්ඩලය, හා පෘථිවිය.</figcaption></figure>
+      <div class="grid">
+      <figure class="tile" id="ch14-1_rotation_curve">
+        <div class="frame"><video src="videos/ch14-1_rotation_curve.mp4" poster="posters/ch14-1_rotation_curve.jpg" muted loop playsinline preload="none"></video><span class="num">33</span></div>
+        <figcaption><h3>මන්දාකිනි භ්‍රමණය</h3><p>වමට: පෙනෙන පදාර්ථය පමණක් ඇත්නම් පිටත තාරකා හෙමින් භ්‍රමණය වේ. දකුණට: නිරීක්ෂිත පැතලි භ්‍රමණ වක්‍රය, අඳුරු පදාර්ථ halo එකක් (දම්) මගින් පැහැදිලි වේ.</p></figcaption>
+      </figure>
+      </div>
+    </div>
+  </section>
+  <section class="chapter">
+    <div class="marker"><span>11</span></div>
+    <div class="body">
+      <h2><small>පරිච්ඡේදය 11</small>විශ්වය වේගය වැඩි කරයි</h2>
+      <figure class="hero"><img src="banners/s11.jpg" alt="" loading="lazy"><figcaption>එකම කොටුව කාල හතර කදී: පදාර්ථය (දම්) විහිදේ, විකිරණය (කහ) මන්ද වේ, එහෙත් අඳුරු ශක්තිය (කොළ) වෙනස් නොවේ.</figcaption></figure>
+      <div class="grid">
+      <figure class="tile" id="ch18-2_lambda_dilution">
+        <div class="frame"><video src="videos/ch18-2_lambda_dilution.mp4" poster="posters/ch18-2_lambda_dilution.jpg" muted loop playsinline preload="none"></video><span class="num">34</span></div>
+        <figcaption><h3>අඳුරු ශක්තිය ජය ගන්නේ ඇයි?</h3><p>අවකාශය ප්‍රසාරණය වන විට පදාර්ථය (දම්) විහිදී යයි, විකිරණය (කහ) මන්ද වී රතු වේ; එහෙත් අඳුරු ශක්තියේ ඝනත්වය (කොළ) වෙනස් නොවේ. එබැවින් අවසානයේ එය ආධිපත්‍ය කරයි.</p></figcaption>
+      </figure>
+      <figure class="tile" id="ch18-4_bao_ruler">
+        <div class="frame"><video src="videos/ch18-4_bao_ruler.mp4" poster="posters/ch18-4_bao_ruler.jpg" muted loop playsinline preload="none"></video><span class="num">35</span></div>
+        <figcaption><h3>මිනුම් පටියක් ලෙස ශබ්ද සලකුණ</h3><p>එකම විශාලත්වයෙන් යුතු BAO වලල්ල වැඩි දුරක් තැබූ විට නිරීක්ෂකයට පෙනෙන කොණය කුඩා වේ; කොණය මැනීමෙන් දුර දැන ගත හැක.</p></figcaption>
+      </figure>
+      </div>
+    </div>
+  </section>
+  <section class="chapter">
+    <div class="marker"><span>12</span></div>
+    <div class="body">
+      <h2><small>පරිච්ඡේදය 12</small>අද</h2>
+      <figure class="hero"><img src="banners/s12.jpg" alt="" loading="lazy"><figcaption>නිරීක්ෂකයා (වමේ නිල් තිත) සිට මන්දාකිනි සිතියමක්: දුර යන විට විශ්ව ජාලය පෙනේ.</figcaption></figure>
+      <div class="grid">
+      <figure class="tile" id="ch16-7_survey_wedge">
+        <div class="frame"><video src="videos/ch16-7_survey_wedge.mp4" poster="posters/ch16-7_survey_wedge.jpg" muted loop playsinline preload="none"></video><span class="num">36</span></div>
+        <figcaption><h3>මන්දාකිනි සිතියම් ගත කිරීම</h3><p>නිරීක්ෂකයා (නිල්) සිට මන්දාකිනි සිතියමක් පිටතට වර්ධනය වන විට විශ්ව ජාලය රූපය ගනී; දුර යන විට දීප්ත මන්දාකිනි පමණක් පෙනෙන නිසා එය විහිදේ.</p></figcaption>
+      </figure>
+      <figure class="tile" id="ch19-3_sbi_loop">
+        <div class="frame"><video src="videos/ch19-3_sbi_loop.mp4" poster="posters/ch19-3_sbi_loop.jpg" muted loop playsinline preload="none"></video><span class="num">37</span></div>
+        <figcaption><h3>අනුකරණ පාදක අනුමානය</h3><p>විශ්වයක් අනුකරණය කර, ස්නායු ජාලයකින් සම්පීඩනය කර, පරාමිතීන් ගැන දැනුම යාවත්කාලීන කරයි. වාර ගණනක් සමග විශ්වාස ප්‍රදේශය (කොළ) සත්‍ය අගය (තරුව) වටා කුඩා වේ.</p></figcaption>
+      </figure>
+      </div>
+    </div>
+  </section>
+  <section class="chapter">
+    <div class="marker"><span>13</span></div>
+    <div class="body">
+      <h2><small>පරිච්ඡේදය 13</small>හෙට</h2>
+      <figure class="hero"><img src="banners/s13.jpg" alt="" loading="lazy"><figcaption>අද (සුදු තිත) සිට වෙනස් අනාගත: නැවත හකුළා වැටීම (රතු), ඝාතීය ප්‍රසාරණය (කොළ), මන්ද ප්‍රසාරණය (නිල්) හා මහා ඉරීම (තැම්බිලි).</figcaption></figure>
+      <div class="grid">
+      <figure class="tile" id="ch18-8_fates">
+        <div class="frame"><video src="videos/ch18-8_fates.mp4" poster="posters/ch18-8_fates.jpg" muted loop playsinline preload="none"></video><span class="num">38</span></div>
+        <figcaption><h3>විශ්වයේ අනාගතය</h3><p>එකම අද (සුදු තිත) සිට වෙනස් අනාගත: නැවත හකුළා වැටීම (රතු), ඝාතීය ප්‍රසාරණය (කොළ), w = −0.8 (නිල්) හා මහා ඉරීම (තැම්බිලි).</p></figcaption>
+      </figure>
+      <figure class="tile" id="ch09-2_photon_path">
+        <div class="frame"><video src="videos/ch09-2_photon_path.mp4" poster="posters/ch09-2_photon_path.jpg" muted loop playsinline preload="none"></video><span class="num">39</span></div>
+        <figcaption><h3>ප්‍රසාරණය වන විශ්වයක ආලෝකය</h3><p>දුර මන්දාකිනියකින් පිටවූ ආලෝකය මුලින් ප්‍රසාරණය මගින් අපෙන් ඉවතට ගෙන යයි; Hubble ගෝලය (කොළ ඉරි) එය පසු කරන විට එය ආපසු හැරී අප වෙත පැමිණේ.</p></figcaption>
+      </figure>
+      </div>
+    </div>
+  </section>
+</main>
+<footer>සෑම සජීවිකරණයක්ම සරලකළ ආකෘතියකි. වැඩි විස්තර පොතේ අදාළ පරිච්ඡේදයේ ඇත.</footer>
+<script>
+  // play a clip only while it is on screen; click to pause or play
+  const io = new IntersectionObserver(es => es.forEach(e => {
+    const v = e.target;
+    if (e.isIntersecting) { v.play().catch(() => {}); } else { v.pause(); }
+  }), { threshold: 0.35 });
+  document.querySelectorAll("video").forEach(v => {
+    io.observe(v);
+    v.addEventListener("click", () => v.paused ? v.play() : v.pause());
+  });
+</script>
+</body>
+</html>
